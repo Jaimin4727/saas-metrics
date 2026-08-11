@@ -1,0 +1,8 @@
+server/node_modules/
+.DS_Store
+*.log
+
+# server/dist/ is intentionally NOT ignored: the plugin ships as a
+# pre-built, dependency-free bundle (server/dist/index.cjs) so Claude Code
+# can load it with no npm install at install time. Always commit a freshly
+# rebuilt dist/index.cjs alongside any change to server/src/**.

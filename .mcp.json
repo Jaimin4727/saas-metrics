@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "metrics": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/dist/index.cjs"],
+      "env": {
+        "SAAS_METRICS_DATA_DIR": "${CLAUDE_PLUGIN_DATA}/store"
+      }
+    }
+  }
+}

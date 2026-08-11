@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "saas-metrics",
+  "displayName": "SaaS Metrics",
+  "version": "0.1.0",
+  "description": "Compute standard SaaS metrics (MRR/ARR, churn, NRR/GRR, CAC, LTV, payback, runway, quick ratio, Rule of 40) from a CSV export or supplied totals — deterministically and auditably, with every result carrying its formula and exact inputs. Skills turn the numbers into a board metrics report, investor update, churn deep-dive, and unit-economics readout. Not financial advice.",
+  "author": {
+    "name": "Jaimin Bhanderi",
+    "email": "jaimin.bhanderi@outlook.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "saas",
+    "metrics",
+    "mrr",
+    "arr",
+    "churn",
+    "nrr",
+    "cac",
+    "ltv",
+    "runway",
+    "finance"
+  ],
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": "./.mcp.json"
+}

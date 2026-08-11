@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+
+      - name: Install (clean, reproducible)
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build + smoke + security tests
+        run: npm test
+
+      - name: Production dependency audit
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Fail if committed dist is stale vs src
+        run: |
+          npm run build
+          if ! git diff --quiet -- dist/index.cjs; then
+            echo "::error::dist/index.cjs is stale — rebuild and commit it."
+            git --no-pager diff --stat -- dist/index.cjs
+            exit 1
+          fi
+
+      - name: Forbid network / process / eval APIs in the bundle
+        run: |
+          if grep -nE "child_process|from ['\"]http|require\('http|fetch\(|\beval\(|execSync|spawnSync" dist/index.cjs; then
+            echo "::error::forbidden API found in bundled server"
+            exit 1
+          fi
+          echo "OK: no forbidden APIs in bundle"

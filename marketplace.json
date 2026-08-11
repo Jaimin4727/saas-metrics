@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "saas-metrics-marketplace",
+  "owner": {
+    "name": "Jaimin Bhanderi",
+    "email": "jaimin.bhanderi@outlook.com"
+  },
+  "plugins": [
+    {
+      "name": "saas-metrics",
+      "source": ".",
+      "description": "Compute standard SaaS metrics (MRR/ARR, churn, NRR/GRR, CAC, LTV, payback, runway, Rule of 40) from a CSV export or supplied totals — deterministically and auditably, with every result carrying its formula and inputs.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": [
+        "saas",
+        "metrics",
+        "mrr",
+        "churn",
+        "cac",
+        "ltv"
+      ]
+    }
+  ]
+}
